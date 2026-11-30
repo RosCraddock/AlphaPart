@@ -1,5 +1,24 @@
 context("test-pedsetbase")
 
+test_that("Test error handling in pedSetBase", {
+  ped <- data.frame(
+    id = 1:10,
+    fid = c(0, 0, 0, 1, 1, 1, 3, 3, 3, 5),
+    mid = c(0, 0, 0, 2, 0, 2, 2, 2, 5, 0),
+    birth_dt = c(0, 0, 1, 2, 3, 3, 3, 4, 4, 5) + 2000
+  )
+  expect_error(pedSetBase(x = ped, keep = NULL),
+    "argument 'keep' cannot be NULL")
+  expect_error(pedSetBase(x = ped, keep = ped$birth_dt > 2002, colId = c(1,2)),
+    "arguments 'colId', 'colFid', and 'colMid' must be of length 1")
+  expect_error(pedSetBase(x = ped, keep = ped$birth_dt > 2002, colFid = c(1,2)),
+    "arguments 'colId', 'colFid', and 'colMid' must be of length 1")
+  expect_error(pedSetBase(x = ped, keep = ped$birth_dt > 2002, colMid = c(1,2)),
+    "arguments 'colId', 'colFid', and 'colMid' must be of length 1")
+  expect_error(pedSetBase(x = ped, keep = c(TRUE, FALSE)),
+    "the length of argument 'keep' must be the same as the number of entries \\(rows\\) in x")
+})
+
 test_that("Test whether base population is set properly", {
   ped <- data.frame(
     id = 1:10,

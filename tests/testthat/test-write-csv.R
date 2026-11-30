@@ -2,8 +2,12 @@ context("test-write-csv")
 
 test_that("Check writing input for write.csv.AlphaPart", {
   # Making sure we accept only the right class and one file name!
-  expect_error(write.csv.AlphaPart(data.frame(x = 1:10)))
-  expect_error(write.csv.AlphaPart(data.frame(x = 1:10), file = c("a", "b")))
+  expect_error(write.csv.AlphaPart(data.frame(x = 1:10)),
+    "argument \"file\" is missing, with no default")
+  expect_error(write.csv.AlphaPart(data.frame(x = 1:10), file = c("a", "b")),
+    "'file' argument must be of length one")
+  expect_error(write.csv.AlphaPart(data.frame(x = 1:10), file = "a"),
+    "'x' must be of a 'AlphaPart' class")
 })
 
 test_that("Check writing process for write.csv.AlphaPart", {
@@ -28,11 +32,14 @@ test_that("Check writing process for write.csv.AlphaPart", {
 
 test_that("Check writing input for write.csv.summaryAlphaPart", {
   # Making sure we accept only the right class and one file name!
-  expect_error(write.csv.summaryAlphaPart(data.frame(x = 1:10)))
+  expect_error(write.csv.summaryAlphaPart(data.frame(x = 1:10)),
+    "argument \"file\" is missing, with no default")
   expect_error(write.csv.summaryAlphaPart(
     data.frame(x = 1:10),
     file = c("a", "b")
-  ))
+  ), "'file' argument must be of length one")
+  expect_error(write.csv.summaryAlphaPart(data.frame(x = 1:10), file = "a"),
+    "'x' must be of a 'summaryAlphaPart' class")
 })
 
 test_that("Check writing process for write.csv.summaryAlphaPart", {

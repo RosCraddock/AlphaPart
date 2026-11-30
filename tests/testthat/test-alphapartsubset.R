@@ -32,6 +32,10 @@ test_that("Test the output of AlphaPartSubset", {
   ## Keep some partitions (working on object of class AlphaPart)
   tmp2 <- AlphaPartSubset(x = tmp, paths = c("A", "B"))
 
+  ## Test that x is returned if paths = NULL
+  tmp3 <- AlphaPartSubset(x = tmp, paths = NULL)
+  expect_equal(tmp, tmp3)
+
   ## Test that we kept only specified paths
   expect_equal(tmp2$info$lP, c("A", "B"))
   expect_true(!(c("trt1_C") %in% colnames(tmp2$trt1)))

@@ -4,20 +4,19 @@ on:
   push:
     branches: ['**']
     paths: ["R/**"]
-  pull requests:
+  pull_request:
     paths: ["R/**"]
 
 name: Documentation check
 
-permissions: read
+permissions:
+  contents: read
 
 jobs:
   document:
     runs-on: ubuntu-latest
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-    permissions:
-      contents: read
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4

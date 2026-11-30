@@ -19,7 +19,16 @@ test_that("Test plotSummary.AlphaPart", {
     "output is provided only when the 'by' argument is defined on the 'summary' function"
   )
 
+  # Test error if wrong class
+  expect_error(plot.summaryAlphaPart(ped),
+    "'x' must be of a summaryAlphaPart class")
+
   sum <- summary(tmp, by = "gen")
+
+  # Test error for xlab
+  expect_error(plot.summaryAlphaPart(sum, xlab =c("gen", "year")),
+    "you can provide only one value for 'xlab'")
+  
   p1 <- plot.summaryAlphaPart(sum)
   expect_s3_class(p1, "plotSummaryAlphaPart")
   expect_equal(is.list(p1), TRUE)

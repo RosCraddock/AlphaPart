@@ -1,5 +1,95 @@
 context("test-alphapart")
 
+test_that("Test input expectations for AlphaPart", {
+  ped <- data.frame(
+    id = c("A", "B", "C", "D", "E"),
+    fid = c(NA, NA, "A", "A", "C"),
+    mid = c(NA, NA, "B", "B", "D"),
+    pat = c("X", "Y", "X", "Y", "X"),
+    trt1 = c("1",-1, 4, 6, 8)
+  )
+
+  ## Test that we only accept data.frame or matrix for ped
+  expect_error(AlphaPart(x = list(ped)))
+
+  ## Test that colId, colFid, colMid, colPath and colBV are valid column names or indices
+  expect_error(AlphaPart(x = ped, colId = c(1,3)),
+    "arguments 'colId', 'colFid', 'colMid', 'colPath', and 'colBy' must be of length 1")
+  expect_error(AlphaPart(x = ped, colFid = c(1,3)),
+    "arguments 'colId', 'colFid', 'colMid', 'colPath', and 'colBy' must be of length 1")
+  expect_error(AlphaPart(x = ped, colMid = c(1,3)),
+    "arguments 'colId', 'colFid', 'colMid', 'colPath', and 'colBy' must be of length 1")
+  expect_error(AlphaPart(x = ped, colPath = c(1,3)),
+    "arguments 'colId', 'colFid', 'colMid', 'colPath', and 'colBy' must be of length 1")
+  expect_error(AlphaPart(x = ped, colBy = c(1,3)),
+    "arguments 'colId', 'colFid', 'colMid', 'colPath', and 'colBy' must be of length 1")
+
+  ## Test that we enforce pedType
+  expect_error(AlphaPart(x = ped, pedType = "unknown"),
+    "'pedType' must be either 'IPP' or 'IPG'")
+
+  ## Test that we check column names are valid
+  expect_error(AlphaPart(x = ped, colId = "unknown"),
+    "Identification not valid for 'colId' column name")
+  expect_error(AlphaPart(x = ped, colFid = "unknown"),
+    "Identification not valid for 'colFid' column name")
+  expect_error(AlphaPart(x = ped, colMid = "unknown"),
+    "Identification not valid for 'colMid' column name")
+  expect_error(AlphaPart(x = ped, colPath = "unknown"),
+    "Identification not valid for 'colPath' column name")
+  expect_error(AlphaPart(x = ped, colBy = "unknown"),
+    "Identification not valid for 'colBy' column name")
+
+  ## Check non numeric colBV failure
+  ped$trt1 <- as.character(ped$trt1)
+  expect_error(AlphaPart(x = ped, colBV = "trt1"),
+    "colBV columns must be numeric!")
+
+  ped$trt1 <- as.numeric(ped$trt1)
+
+  ## Check UPGname formating
+  expect_error(AlphaPart(x = ped, UPGname = 23),
+    "'UPGname' must be one non-missing character string")
+  expect_error(AlphaPart(x = ped, UPGname = c("UPG", "MF")),
+    "'UPGname' must be one non-missing character string")
+  expect_error(AlphaPart(x = ped, UPGname = NA),
+    "'UPGname' must be one non-missing character string")
+  
+  ## Check UPG inclusion in pedigree
+  ped$fid[c(1,2)] <- "UPG1"
+  ped$mid[c(1,2)] <- "UPG1"
+
+  expect_error(AlphaPart(x = ped),
+    "Each unknown parent group in the pedigree must have its own record. See vignette founders.Rmd")
+  
+  ped <- rbind(ped, c("UPG1", "MF", "MF", "UPG1", 2))
+  ped$trt1 <- as.numeric(ped$trt1)
+
+  expect_error(AlphaPart(x = ped),
+    "Each unknown parent group record must have unknown parents. See vignette founders.Rmd")
+  
+  ped$fid[6] <- 0
+  ped$mid[6] <- 0
+  ped$trt1[6] <- NA
+
+  expect_error(AlphaPart(x = ped),
+    "All individuals must have a value for all traits, including unknown parent groups. \n Individual UPG1 has one or more traits with missing values. \n")
+  
+  ## Test for unknown/missing values in colPath column when pathNA = FALSE
+  ped$trt1[6] <- 2
+  ped$trt1 <- as.numeric(ped$trt1)
+  ped$pat[3] <- NA
+  expect_error(AlphaPart(x = ped, pathNA = FALSE),
+    "unknown \\(missing\\) value for path not allowed; use 'pathNA=TRUE'")
+
+  ## Test whether the colBy through error with missing group when completing group summary
+  ped$pat[3] <- "X"
+  ped <- cbind(ped, by = c(1, 1, 2, NA, 3, 0))  
+  expect_error(AlphaPart(x = ped, colBy = "by", colBV = "trt1"),
+    "unknown \\(missing\\) value for group not allowed; use 'pathNA=TRUE'") 
+}
+)
+
 test_that("Test input for AlphaPart ped", {
   # Example - not really interesting but set up in a way that we can test behaviour of AlphaPart()
   ped <- data.frame(

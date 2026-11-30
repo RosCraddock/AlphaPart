@@ -252,7 +252,6 @@ AlphaPart <- function(
   test <- !sapply(x[, c(colBV)], is.numeric)
   if (any(test)) {
     stop("colBV columns must be numeric!")
-    str(x)
   }
 
   ## Sort so that parents precede children
@@ -378,18 +377,6 @@ AlphaPart <- function(
       stop(
         "Each unknown parent group in the pedigree must have its own path ",
         "defined. See vignette founders.Rmd"
-      )
-    }
-
-    ## Test whether each UPG has a genetic value.
-    ## colBV has already been checked to contain numeric columns, so only
-    ## missing values need to be tested here.
-    upg_values <- x[upg_id, colBV, drop = FALSE]
-
-    if (anyNA(upg_values)) {
-      stop(
-        "Each unknown parent group in the pedigree must have a genetic ",
-        "value defined. See vignette founders.Rmd"
       )
     }
 

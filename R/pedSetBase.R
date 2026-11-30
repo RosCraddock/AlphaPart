@@ -43,7 +43,7 @@ pedSetBase <- function(
   ## --- Setup ---
 
   if (is.null(keep)) {
-    stop
+    stop("argument 'keep' cannot be NULL")
   }
 
   test <- (length(colId) > 1 | length(colFid) > 1 | length(colMid) > 1)
