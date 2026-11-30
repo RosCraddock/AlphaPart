@@ -3,9 +3,18 @@
 on:
   push:
     branches: ['**']
-    paths: ["R/**"]
+    paths:
+      - "R/**"
+      - "DESCRIPTION"
+      - "NAMESPACE"
+      - "man/**"
+      
   pull_request:
-    paths: ["R/**"]
+    paths:
+      - "R/**"
+      - "DESCRIPTION"
+      - "NAMESPACE"
+      - "man/**"
 
 name: Documentation check
 
