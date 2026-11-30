@@ -2,13 +2,53 @@
 
 ## Changes in version 1.0.0
 
-* Proper handling of metafounders or unknown parent (genetic) groups with examples shown. This means that we don't need centering (and we warn when we think the data is not prepared properly, which we show how to do) and have hence also omitted scaling
+NEW FEATURES
+
+* Removal of centring and scaling functionality in favour of implementing unknown parent (genetic) groups.
+
+* Added new vignette, founders.rmd, with instructions for including unknown parent groups (UPGs) or centering to handling non-zero means in the pedigree founders.
+
+* Added error handling for unknown parent groups with appropriate warnings. This included:
+    * If UPGs not detected, test if the complete pedigree founders (both parents unknown) have a mean genetic value consistent with zero. Warning is issued if zero falls outside of the 95% confidence interval
+    * If UPGs are detected, tests whether the pooled mean Mendelian sampling residual of the complete pedigree founders (both parents allocated to UPGs) is consistent with zero. Warning is issued if zero falls outside of the 95% confidence interval
+    * If UPGs are detected, checks no unknown parents in pedigree founders, checks UPGs included in the pedigree with their own record and both parents unknown, etc.
+
+* Added GitHub Actions workflows for:
+    * R-CMD-check - comprehensive package checks across multiple platforms
+    * Documentation check - ensures roxygen2 documentation is up to date
+    * Test coverage - monitors and reports test coverage
+    * Code formatting (lint) - automatic code style checks using ```air```
+
+* New testing to improve the test coverage to 71.61% (as of November 2026)
+
+* Added CONTRIBUTING.rmd with comprehensive guidelines for contributors
+
+CHANGES
+
+* Removed dependencies:
+    * reshape
+    * RColorBrewer
+    * DirectLabel
+    * Tibble
+    * magrittr
 
 * Added the relevant references for the method and listed key publications using the method
 
-* Improved README and vignettes (intro, variance, founders TODO, samples TODO, genotypes TODO, and ibd TODO)
+* Improved README and vignettes:
+    * intro - complete
+    * variance - complete
+    * founders - complete
+    * samples - TODO
+    * genotypes - TODO
+    * ibd - TODO
 
-* More tests added
+BUG FIXES
+
+* Implemented the 'addSum' parameter and added testing to check functionality
+
+* Resolved depreciation warnings from ggplot() and other packages
+
+---
 
 ## Changes in version 0.9.6
 

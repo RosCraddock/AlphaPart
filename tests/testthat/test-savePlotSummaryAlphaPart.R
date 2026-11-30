@@ -17,11 +17,15 @@ test_that("Test savePlotSummary.AlphaPart", {
   p1 <- plot.summaryAlphaPart(sum)
 
   # Test error for filename
-  expect_error(savePlot.plotSummaryAlphaPart(p1, filename = c("t1", "t2"), type = "pdf"),
-    "'filename' argument must be of length one")
-  
-  expect_error(savePlot.plotSummaryAlphaPart(ped, type = "pdf"),
-    "'x' must be of a 'plotSummaryAlphaPart' class")
+  expect_error(
+    savePlot.plotSummaryAlphaPart(p1, filename = c("t1", "t2"), type = "pdf"),
+    "'filename' argument must be of length one"
+  )
+
+  expect_error(
+    savePlot.plotSummaryAlphaPart(ped, type = "pdf"),
+    "'x' must be of a 'plotSummaryAlphaPart' class"
+  )
 
   # pdf
   tmp <- savePlot(p1, type = "pdf")

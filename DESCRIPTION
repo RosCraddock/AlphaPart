@@ -1,7 +1,7 @@
 Package: AlphaPart
 Title: Partition of genetic values by paths
 Version: 1.0.0
-Date: 2025-10-24
+Date: 2026-11-30
 Description: AlphaPart partitions genetic values and their summaries to
   quantify the sources of genetic change in multi-generational pedigrees.
   The partitioning method is described in Garcia-Cortes et al. (2008)

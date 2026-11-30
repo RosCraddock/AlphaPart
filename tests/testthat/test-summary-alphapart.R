@@ -36,16 +36,26 @@ test_that("Test summary.AlphaPart", {
   ## 6  6   0   0   C   3  110     0.0  110.0    0.0      0  110.0
 
   ## Test error handling
-  expect_error(summary.AlphaPart(ped, by = "gen"),
-    "'object' must be of a AlphaPart class")
-  expect_error(summary(tmp, by = "gen", FUN = "notafunction"),
-    "argument 'FUN' must be a function")
-  expect_error(summary(tmp, by = "gen", cov = "Yes"),
-    "argument 'cov' must be logical \\(TRUE or FALSE\\)")
-  expect_error(summary(tmp, by = "gen", FUN = range),
-    "function FUN must return a single value \\(scalar\\)")
-  expect_error(summary(tmp, by = "nogen"),
-    "argument 'by' must be NULL or one of column names in object")
+  expect_error(
+    summary.AlphaPart(ped, by = "gen"),
+    "'object' must be of a AlphaPart class"
+  )
+  expect_error(
+    summary(tmp, by = "gen", FUN = "notafunction"),
+    "argument 'FUN' must be a function"
+  )
+  expect_error(
+    summary(tmp, by = "gen", cov = "Yes"),
+    "argument 'cov' must be logical \\(TRUE or FALSE\\)"
+  )
+  expect_error(
+    summary(tmp, by = "gen", FUN = range),
+    "function FUN must return a single value \\(scalar\\)"
+  )
+  expect_error(
+    summary(tmp, by = "nogen"),
+    "argument 'by' must be NULL or one of column names in object"
+  )
   ## Create summary
   x <- summary(tmp, by = "gen")
   ##

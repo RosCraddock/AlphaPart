@@ -36,14 +36,24 @@ test_that("Test pedFixBirthYear", {
   #
 
   ## expected input errors
-  expect_error(pedFixBirthYear(x=ped0, interval = c(1,2), report = FALSE),
-    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1")
-  expect_error(pedFixBirthYear(x=ped0, interval = 1, report = FALSE, colId =c(1,2)),
-    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1")
-  expect_error(pedFixBirthYear(x=ped0, interval = 1, report = FALSE, colFid =c(1,2)),
-    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1")
-  expect_error(pedFixBirthYear(x=ped0, interval = 1, report = FALSE, colMid =c(1,2)),
-    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1")
-  expect_error(pedFixBirthYear(x=ped0, interval = 1, report = FALSE, colBY =c(1,2)),
-    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1")
+  expect_error(
+    pedFixBirthYear(x = ped0, interval = c(1, 2), report = FALSE),
+    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1"
+  )
+  expect_error(
+    pedFixBirthYear(x = ped0, interval = 1, report = FALSE, colId = c(1, 2)),
+    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1"
+  )
+  expect_error(
+    pedFixBirthYear(x = ped0, interval = 1, report = FALSE, colFid = c(1, 2)),
+    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1"
+  )
+  expect_error(
+    pedFixBirthYear(x = ped0, interval = 1, report = FALSE, colMid = c(1, 2)),
+    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1"
+  )
+  expect_error(
+    pedFixBirthYear(x = ped0, interval = 1, report = FALSE, colBY = c(1, 2)),
+    "arguments 'interval', 'colId', 'colFid', 'colMid', and 'colBY'  must be of length 1"
+  )
 })

@@ -9,3 +9,22 @@ docs
 .DS_Store
 /doc/
 /Meta/
+
+# Code coverage output
+cobertura.xml
+coverage-report.html
+covr/
+
+# Compiled libraries
+lib/
+
+# C/C++ code coverage data
+*.gcda
+*.gcno
+
+# Generated test PDF files
+tests/testthat/_trt1.pdf
+tests/testthat/_trt2.pdf
+tests/testthat/t_trt1.pdf
+tests/testthat/t_trt2.pdf
+
